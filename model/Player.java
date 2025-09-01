@@ -10,4 +10,8 @@ public class Player {
     public String getName() {
         return name;
     }
+
+    public int move(int pencilsLeft) {
+        return 0;
+    }
 }

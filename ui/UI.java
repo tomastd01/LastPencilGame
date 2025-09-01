@@ -1,5 +1,6 @@
 package lastpencil.ui;
 
+import lastpencil.model.Bot;
 import lastpencil.model.Game;
 import lastpencil.input.InputHandler;
 import lastpencil.model.Player;
@@ -17,8 +18,20 @@ public class UI {
 
         print(Messages.INFO_FIRST_PLAYER);
         String firstPlayerName = getFirstPlayerName();
-        Player firstPlayer = new Player(firstPlayerName);
-        Player secondPlayer = new Player((firstPlayerName.equals("Jack") ? "John" : "Jack"));
+
+        Player human =  new Player("John");
+        Player bot = new Bot("Jack");
+        Player firstPlayer;
+        Player secondPlayer;
+
+        if(firstPlayerName.equals("John")) {
+            firstPlayer = human;
+            secondPlayer = bot;
+        } else {
+            firstPlayer = bot;
+            secondPlayer = human;
+        }
+
         game.setPlayers(firstPlayer, secondPlayer);
 
         while (!game.isGameOver()) {
@@ -56,6 +69,11 @@ public class UI {
     private int getMove() {
         while (true) {
             try {
+                if(game.getCurrentPlayer() instanceof Bot) {
+                    int move = game.getCurrentPlayer().move(game.getPencils());
+                    System.out.println(move);
+                    return move;
+                }
                 return input.askForMove(game);
             } catch (TooManyPencilsException e) {
                 print(Messages.ERROR_TOO_MANY_PENCILS);
@@ -74,7 +92,7 @@ public class UI {
     }
 
     public void printWinner() {
-        System.out.println(game.getCurrentPlayer().getName() + "'s winner!");
+        System.out.println(game.getNextPlayer().getName() + " won!");
     }
 
     public void printGame() {
